@@ -1,3 +1,7 @@
 package dev.jasonguba.esvbible.passage;
 
-public record PassageResponse(String reference, String text) {}
+import java.util.List;
+
+import dev.jasonguba.esvbible.models.PassageParagraph;
+
+public record PassageResponse(String reference, List<PassageParagraph> paragraphs) {}

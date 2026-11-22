@@ -9,10 +9,10 @@ import dev.jasonguba.esvbible.models.BibleBook;
 
 public class ESVCrosswayClientTest {
     @Test
-    void getChapterTextThrowsWithoutCallingEsvWhenKeyIsBlank() {
+    void getChapterParagraphsThrowsWithoutCallingEsvWhenKeyIsBlank() {
         var builder = RestClient.builder();
         var esvClient = new ESVCrosswayClient(builder, "");
-        var thrown = assertThrows(FailedPassageTextFetchException.class, () -> esvClient.getChapterText(BibleBook.JOHN, 21));
+        var thrown = assertThrows(FailedPassageTextFetchException.class, () -> esvClient.getChapterParagraphs(BibleBook.JOHN, 21));
         assertNull(thrown.getCause());
     }
 

@@ -1,5 +1,7 @@
 package dev.jasonguba.esvbible.clients;
 
+import java.util.List;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -8,6 +10,7 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
 import dev.jasonguba.esvbible.models.BibleBook;
+import dev.jasonguba.esvbible.models.PassageParagraph;
 
 @Component
 public class ESVCrosswayClient {
@@ -30,7 +33,7 @@ public class ESVCrosswayClient {
         this.apiKey = apiKey;
     }
 
-    public String getChapterText(BibleBook bibleBook, int chapterNumber) {
+    public List<PassageParagraph> getChapterParagraphs(BibleBook bibleBook, int chapterNumber) {
         if (this.apiKey.isBlank()) {
             throw new FailedPassageTextFetchException("ESV API key not configured");
         }
@@ -55,7 +58,9 @@ public class ESVCrosswayClient {
                 throw new FailedPassageTextFetchException("ESV returned no passage text.");
             }
 
-            return response.passages().get(0);
+            String passageText = response.passages().get(0);
+
+            return ESVTextParser.parse(passageText);
         } catch (RestClientException e) {
             throw new FailedPassageTextFetchException("Could not get passage text.", e);
         }
