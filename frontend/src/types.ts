@@ -22,7 +22,16 @@ export type TrackerResponse = {
     books: TrackerBook[];
 };
 
+export type VerseSegment = {
+    verseNumber: number | null;
+    text: string;
+};
+
+export type PassageParagraph = {
+    segments: VerseSegment[];
+};
+
 export type PassageResponse = {
     reference: string;
-    text: string;
-}
+    paragraphs: PassageParagraph[];
+};
