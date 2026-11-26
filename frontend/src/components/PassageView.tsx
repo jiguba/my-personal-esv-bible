@@ -110,7 +110,18 @@ export function PassageView() {
             )
         }
 
-        return <article className="passage-text">{state.passageResponse.text}</article>;
+        return <article className="passage-text">
+            {state.passageResponse.paragraphs.map((paragraph, paragraphIndex) => (
+                <p key={paragraphIndex}>
+                    {paragraph.segments.map((segment, segmentIndex) => (
+                        <span key={segmentIndex}>
+                            {segment.verseNumber !== null && <sup>{segment.verseNumber}</sup>}
+                            {" "}{segment.text}
+                        </span>
+                    ))}
+                </p>
+            ))}
+        </article>;
     }
 
     function handleMarkRead(completed: boolean) {
