@@ -1,0 +1,13 @@
+.passage-copyright {
+    margin-top: var(--space-12);
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.passage-copyright p {
+    margin: 0 0 var(--space-2);
+}
+
+.passage-copyright a {
+    color: inherit;
+}

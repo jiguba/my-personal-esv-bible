@@ -6,6 +6,7 @@ import { fetchTracker, setChapterCompletion } from "../api";
 import { findNextChapter, findPreviousChapter } from "../chapterNavigation";
 
 import "./PassageView.css";
+import { CopyrightNotice } from "./CopyrightNotice";
 
 type PassageViewState =
     | { status: "loading" }
@@ -110,23 +111,26 @@ export function PassageView() {
             )
         }
 
-        return <article className="passage-text">
-            {state.passageResponse.paragraphs.map((paragraph, paragraphIndex) => (
-                <p key={paragraphIndex}>
-                    {paragraph.lines.map((line, lineIndex) => (
-                        <span key={lineIndex} className="passage-line">
-                            {line.segments.map((segment, segmentIndex) => (
-                                <span key={segmentIndex} className={segment.verseNumber !== null ? "verse-start" : undefined}>
-                                    {segment.verseNumber !== null && <sup className="verse-number">{segment.verseNumber}</sup>}
-                                    {" "}{segment.text}
-                                </span>
-                            ))}
-                        </span>
-                    ))}
-                </p>
-            ))
-            }
-        </article >;
+        return <>
+            <article className="passage-text">
+                {state.passageResponse.paragraphs.map((paragraph, paragraphIndex) => (
+                    <p key={paragraphIndex}>
+                        {paragraph.lines.map((line, lineIndex) => (
+                            <span key={lineIndex} className="passage-line">
+                                {line.segments.map((segment, segmentIndex) => (
+                                    <span key={segmentIndex} className={segment.verseNumber !== null ? "verse-start" : undefined}>
+                                        {segment.verseNumber !== null && <sup className="verse-number">{segment.verseNumber}</sup>}
+                                        {" "}{segment.text}
+                                    </span>
+                                ))}
+                            </span>
+                        ))}
+                    </p>
+                ))
+                }
+            </article>
+            <CopyrightNotice />
+        </>;
     }
 
     function handleMarkRead(completed: boolean) {
