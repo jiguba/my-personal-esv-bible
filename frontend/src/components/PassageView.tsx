@@ -113,15 +113,20 @@ export function PassageView() {
         return <article className="passage-text">
             {state.passageResponse.paragraphs.map((paragraph, paragraphIndex) => (
                 <p key={paragraphIndex}>
-                    {paragraph.segments.map((segment, segmentIndex) => (
-                        <span key={segmentIndex}>
-                            {segment.verseNumber !== null && <sup>{segment.verseNumber}</sup>}
-                            {" "}{segment.text}
+                    {paragraph.lines.map((line, lineIndex) => (
+                        <span key={lineIndex} className="passage-line" style={{ marginLeft: `${line.indentLevel}em` }}>
+                            {line.segments.map((segment, segmentIndex) => (
+                                <span key={segmentIndex}>
+                                    {segment.verseNumber !== null && <sup>{segment.verseNumber}</sup>}
+                                    {" "}{segment.text}
+                                </span>
+                            ))}
                         </span>
                     ))}
                 </p>
-            ))}
-        </article>;
+            ))
+            }
+        </article >;
     }
 
     function handleMarkRead(completed: boolean) {

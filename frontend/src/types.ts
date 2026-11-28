@@ -27,8 +27,13 @@ export type VerseSegment = {
     text: string;
 };
 
-export type PassageParagraph = {
+export type PassageLine = {
+    indentLevel: number;
     segments: VerseSegment[];
+};
+
+export type PassageParagraph = {
+    lines: PassageLine[];
 };
 
 export type PassageResponse = {

@@ -49,6 +49,7 @@ public class ESVCrosswayClient {
                     .queryParam("include-passage-references", false)
                     .queryParam("include-footnotes", false)            
                     .queryParam("indent-paragraphs", 0)            
+                    .queryParam("indent-poetry-lines", ESVTextParser.POETRY_INDENT_WIDTH)            
                     .build())
                 .header("Authorization", apiKey)
                 .retrieve()

@@ -5,11 +5,13 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import dev.jasonguba.esvbible.models.PassageLine;
 import dev.jasonguba.esvbible.models.PassageParagraph;
 import dev.jasonguba.esvbible.models.VerseSegment;
 
 class ESVTextParser {
     private static final Pattern VERSE_MARKER = Pattern.compile("\\[(\\d+)\\]");
+    static final int POETRY_INDENT_WIDTH = 4;
 
     static List<PassageParagraph> parse(String esvText) {
 
@@ -17,39 +19,59 @@ class ESVTextParser {
             return List.of();
         }
 
-        String[] paragraphs = esvText.split("\n\n");
-
         List<PassageParagraph> passageParagraphs = new ArrayList<>();
-        for (String paragraph: paragraphs) {
-            String strippedParagraph = paragraph.strip();
+        List<PassageLine> currentLines = new ArrayList<>();
 
-            if (strippedParagraph.isBlank()) {
+        for (String rawLine: esvText.split("\n")) {
+            if (rawLine.isBlank()) {
+                if (!currentLines.isEmpty()) {
+                    passageParagraphs.add(
+                        new PassageParagraph(List.copyOf(currentLines))
+                    );
+                    currentLines = new ArrayList<>();
+                }
                 continue;
             }
 
-            List<VerseSegment> verseSegments = new ArrayList<>();
+            int leadingSpaces = rawLine.length() - rawLine.stripLeading().length();
+            int indentLevel = leadingSpaces / POETRY_INDENT_WIDTH;
 
-            Matcher matcher = VERSE_MARKER.matcher(strippedParagraph);
+            List<VerseSegment> segments = parseSegments(rawLine);
 
-            Integer verseNumber = null;
-            int startText = 0;
-            while (matcher.find()) {
-                String text = strippedParagraph.substring(startText, matcher.start()).strip();
-
-                if (!text.isBlank()) {
-                    verseSegments.add(new VerseSegment(verseNumber, text));
-                }
-                verseNumber = Integer.parseInt(matcher.group(1));
-                startText = matcher.end();
+            if (!segments.isEmpty()) {
+                currentLines.add(new PassageLine(indentLevel, segments));
             }
-            String text = strippedParagraph.substring(startText).strip();
+        }
+
+        if (!currentLines.isEmpty()) {
+            passageParagraphs.add(new PassageParagraph(List.copyOf(currentLines)));
+        }
+
+        return passageParagraphs;
+    }
+
+    private static List<VerseSegment> parseSegments(String line) {
+        List<VerseSegment> verseSegments = new ArrayList<>();
+
+        Matcher matcher = VERSE_MARKER.matcher(line);
+
+        Integer verseNumber = null;
+        int startText = 0;
+        while (matcher.find()) {
+            String text = line.substring(startText, matcher.start()).strip();
 
             if (!text.isBlank()) {
                 verseSegments.add(new VerseSegment(verseNumber, text));
             }
-
-            passageParagraphs.add(new PassageParagraph(verseSegments));
+            verseNumber = Integer.parseInt(matcher.group(1));
+            startText = matcher.end();
         }
-        return passageParagraphs;
+        String text = line.substring(startText).strip();
+
+        if (!text.isBlank()) {
+            verseSegments.add(new VerseSegment(verseNumber, text));
+        }
+
+        return verseSegments;
     }
 }
