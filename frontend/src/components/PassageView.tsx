@@ -114,10 +114,10 @@ export function PassageView() {
             {state.passageResponse.paragraphs.map((paragraph, paragraphIndex) => (
                 <p key={paragraphIndex}>
                     {paragraph.lines.map((line, lineIndex) => (
-                        <span key={lineIndex} className="passage-line" style={{ marginLeft: `${line.indentLevel}em` }}>
+                        <span key={lineIndex} className="passage-line">
                             {line.segments.map((segment, segmentIndex) => (
-                                <span key={segmentIndex}>
-                                    {segment.verseNumber !== null && <sup>{segment.verseNumber}</sup>}
+                                <span key={segmentIndex} className={segment.verseNumber !== null ? "verse-start" : undefined}>
+                                    {segment.verseNumber !== null && <sup className="verse-number">{segment.verseNumber}</sup>}
                                     {" "}{segment.text}
                                 </span>
                             ))}

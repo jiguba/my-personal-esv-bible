@@ -114,6 +114,12 @@
     outline-offset: 2px;
 }
 
-.passage-line {
+.passage-line,
+.verse-start {
     display: block;
+}
+
+.verse-number {
+    color: var(--muted);
+    font-size: var(--text-small);
 }
