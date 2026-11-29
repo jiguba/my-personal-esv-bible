@@ -113,19 +113,25 @@ export function PassageView() {
 
         return <>
             <article className="passage-text">
-                {state.passageResponse.paragraphs.map((paragraph, paragraphIndex) => (
-                    <p key={paragraphIndex}>
-                        {paragraph.lines.map((line, lineIndex) => (
-                            <span key={lineIndex} className="passage-line">
-                                {line.segments.map((segment, segmentIndex) => (
-                                    <span key={segmentIndex} className={segment.verseNumber !== null ? "verse-start" : undefined}>
-                                        {segment.verseNumber !== null && <sup className="verse-number">{segment.verseNumber}</sup>}
-                                        {" "}{segment.text}
+                {state.passageResponse.sections.map((section, sectionIndex) => (
+                    <section key={sectionIndex}>
+                        {section.heading !== null && <h2 className="passage-section-heading">{section.heading}</h2>}
+
+                        {section.paragraphs.map((paragraph, paragraphIndex) => (
+                            <p key={paragraphIndex}>
+                                {paragraph.lines.map((line, lineIndex) => (
+                                    <span key={lineIndex} className="passage-line">
+                                        {line.segments.map((segment, segmentIndex) => (
+                                            <span key={segmentIndex} className={segment.verseNumber !== null ? "verse-start" : undefined}>
+                                                {segment.verseNumber !== null && <sup className="verse-number">{segment.verseNumber}</sup>}
+                                                {" "}{segment.text}
+                                            </span>
+                                        ))}
                                     </span>
                                 ))}
-                            </span>
+                            </p>
                         ))}
-                    </p>
+                    </section>
                 ))
                 }
             </article>

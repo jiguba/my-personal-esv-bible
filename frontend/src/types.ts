@@ -38,5 +38,10 @@ export type PassageParagraph = {
 
 export type PassageResponse = {
     reference: string;
+    sections: PassageSection[];
+};
+
+export type PassageSection = {
+    heading: string | null;
     paragraphs: PassageParagraph[];
 };

@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import dev.jasonguba.esvbible.clients.ESVCrosswayClient;
 import dev.jasonguba.esvbible.models.BibleBook;
-import dev.jasonguba.esvbible.models.PassageParagraph;
+import dev.jasonguba.esvbible.models.PassageSection;
 
 @RestController
 @RequestMapping("/api/passages")
@@ -23,15 +23,14 @@ public class PassageController {
 
     @GetMapping("/{bookCode}/{chapterNumber}")
     public PassageResponse getPassage(
-        @PathVariable String bookCode,
-        @PathVariable int chapterNumber
-    ) {
+            @PathVariable String bookCode,
+            @PathVariable int chapterNumber) {
         BibleBook bibleBook = BibleBook.requireValidChapter(bookCode, chapterNumber);
 
-        List<PassageParagraph> paragraphs = esvCrosswayClient.getChapterParagraphs(bibleBook, chapterNumber);
+        List<PassageSection> sections = esvCrosswayClient.getChapterSections(bibleBook, chapterNumber);
         String reference = bibleBook.buildReference(chapterNumber);
-        
-        return new PassageResponse(reference, paragraphs);
+
+        return new PassageResponse(reference, sections);
     }
 
 }
